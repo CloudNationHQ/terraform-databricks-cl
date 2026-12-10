@@ -10,41 +10,61 @@ This Terraform module allows for the creation and management of a Databricks clu
 - dynamically retrieve and set the cluster node type for the cluster driver by utilizing the node type data resource with specific query parameters
 - dynamically retrieve and set the cluster runtime version using the spark version data resource with specific query parameters
 
+<!-- BEGIN_TF_DOCS -->
 ## Requirements
 
-| Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.0 |
-| <a name="requirement_databricks"></a> [databricks](#requirement\_databricks) | ~> 1.51 |
-| <a name="requirement_databricks_workspace"></a> [databricks workspace](#requirement\_databricks_workspace) | ~> n/a |
+The following requirements are needed by this module:
+
+- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (~> 1.0)
+
+- <a name="requirement_databricks"></a> [databricks](#requirement\_databricks) (~> 1.51)
 
 ## Providers
 
-| Name | Version |
-|------|---------|
-| <a name="provider_databricks"></a> [databricks](#provider\_databricks) | ~> 1.51 |
+The following providers are used by this module:
+
+- <a name="provider_databricks"></a> [databricks](#provider\_databricks) (~> 1.51)
 
 ## Resources
 
-| Name | Type |
-| :-- | :-- |
-| [databricks_cluster](https://registry.terraform.io/providers/databricks/databricks/latest/docs/resources/cluster) | resource |
-| [databricks_permissions](https://registry.terraform.io/providers/databricks/databricks/latest/docs/resources/permissions) | resource |
-| [databricks_spark_version](https://registry.terraform.io/providers/databricks/databricks/latest/docs/data-sources/spark_version) | data source |
-| [databricks_node_type](https://registry.terraform.io/providers/databricks/databricks/latest/docs/data-sources/node_type) | data source |
+The following resources are used by this module:
 
-## Inputs
+- [databricks_cluster.cluster](https://registry.terraform.io/providers/databricks/databricks/latest/docs/resources/cluster) (resource)
+- [databricks_permissions.cluster_permissions](https://registry.terraform.io/providers/databricks/databricks/latest/docs/resources/permissions) (resource)
+- [databricks_node_type.driver_node](https://registry.terraform.io/providers/databricks/databricks/latest/docs/data-sources/node_type) (data source)
+- [databricks_node_type.node](https://registry.terraform.io/providers/databricks/databricks/latest/docs/data-sources/node_type) (data source)
+- [databricks_spark_version.spark](https://registry.terraform.io/providers/databricks/databricks/latest/docs/data-sources/spark_version) (data source)
 
-| Name | Description | Type | Required |
-| :-- | :-- | :-- | :-- |
-| `cluster` | describes databricks cluster related configuration | object | yes |
+## Required Inputs
+
+The following input variables are required:
+
+### <a name="input_cluster"></a> [cluster](#input\_cluster)
+
+Description: databricks workspace configuration
+
+Type: `any`
+
+## Optional Inputs
+
+No optional inputs.
 
 ## Outputs
 
-| Name | Description |
-| :-- | :-- |
-| `cluster` | contains the databricks cluster details |
-| `cluster_permissions` | contains the databricks cluster permissions details |
+The following outputs are exported:
+
+### <a name="output_cluster"></a> [cluster](#output\_cluster)
+
+Description: n/a
+
+### <a name="output_cluster_permissions"></a> [cluster\_permissions](#output\_cluster\_permissions)
+
+Description: n/a
+<!-- END_TF_DOCS -->
+
+## Goals
+
+For more information, please see our [goals and non-goals](./GOALS.md).
 
 ## Testing
 
@@ -68,7 +88,7 @@ Full examples detailing all usages, along with integrations with dependency modu
 
 This Databricks cluster module has only been tested with a Databricks cluster running on Azure cloud, other cloud providers (AWS or GCP) have not been tested (yet). Therefore, in the examples a Databricks workspace host url is retrieved from the AzureRM provider and set to the Databricks provider.
 
-## Authors
+## Contributors
 
 Module is maintained by [these awesome contributors](https://github.com/cloudnationhq/terraform-db-cl/graphs/contributors).
 
